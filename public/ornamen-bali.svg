@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" fill="none">
+  <g opacity="0.18">
+    <path d="M0 40 Q25 10 50 40 Q75 70 100 40 Q125 10 150 40 Q175 70 200 40 Q225 10 250 40 Q275 70 300 40 Q325 10 350 40 Q375 70 400 40" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <path d="M0 30 Q25 5 50 30 Q75 55 100 30 Q125 5 150 30 Q175 55 200 30 Q225 5 250 30 Q275 55 300 30 Q325 5 350 30 Q375 55 400 30" stroke="currentColor" stroke-width="0.8" fill="none"/>
+    <path d="M0 50 Q25 20 50 50 Q75 80 100 50 Q125 20 150 50 Q175 80 200 50 Q225 20 250 50 Q275 80 300 50 Q325 20 350 50 Q375 80 400 50" stroke="currentColor" stroke-width="0.8" fill="none"/>
+    <circle cx="50" cy="40" r="3" fill="currentColor"/>
+    <circle cx="150" cy="40" r="3" fill="currentColor"/>
+    <circle cx="250" cy="40" r="3" fill="currentColor"/>
+    <circle cx="350" cy="40" r="3" fill="currentColor"/>
+    <circle cx="100" cy="40" r="2" fill="currentColor" opacity="0.5"/>
+    <circle cx="200" cy="40" r="2" fill="currentColor" opacity="0.5"/>
+    <circle cx="300" cy="40" r="2" fill="currentColor" opacity="0.5"/>
+    <path d="M45 35 L50 28 L55 35 L50 40Z" fill="currentColor" opacity="0.6"/>
+    <path d="M145 35 L150 28 L155 35 L150 40Z" fill="currentColor" opacity="0.6"/>
+    <path d="M245 35 L250 28 L255 35 L250 40Z" fill="currentColor" opacity="0.6"/>
+    <path d="M345 35 L350 28 L355 35 L350 40Z" fill="currentColor" opacity="0.6"/>
+  </g>
+</svg>

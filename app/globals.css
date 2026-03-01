@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  --primary: #1a3a6b;
+  --primary-light: #2a5298;
+  --primary-lighter: #eef2fb;
+  --primary-dark: #0f2347;
+
+  --secondary: #1a4b8c;
+  --secondary-light: #2563c4;
+  --secondary-lighter: #e8eef8;
+
+  --accent: #c9922a;
+  --accent-dark: #a67420;
+  --accent-light: #fdf3e0;
+
+  --muted: #f7f9fc;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+
+  --ekbang: #f59e0b;
+  --ekbang-light: #fbbf24;
+  --ekbang-dark: #b45309;
+  --ekbang-darker: #78350f;
+  --ekbang-bg: #451a03;
+  --ekbang-surface: #fef3c7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-lighter: var(--primary-lighter);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-lighter: var(--secondary-lighter);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-light: var(--accent-light);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-ekbang: var(--ekbang);
+  --color-ekbang-light: var(--ekbang-light);
+  --color-ekbang-dark: var(--ekbang-dark);
+  --color-ekbang-darker: var(--ekbang-darker);
+  --color-ekbang-bg: var(--ekbang-bg);
+  --color-ekbang-surface: var(--ekbang-surface);
+  --font-sans: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

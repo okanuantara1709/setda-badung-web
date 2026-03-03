@@ -8,6 +8,8 @@ import {
   ChevronRight, ArrowRight, ArrowUpRight, ArrowDownRight,
   MapPin, ExternalLink, Users,
   Droplets, Zap, TreePine,
+  Trophy, Medal, Award, Star, Share2, Download, Calendar,
+  CheckCircle2, Clock, Target, MessageSquare, Send,
 } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -63,7 +65,30 @@ function AnimatedStat({ value, label, prefix = "", suffix = "", decimals = 0, tr
   );
 }
 
-const CHART_COLORS = ["#f59e0b", "#d97706", "#b45309", "#92400e", "#78350f", "#fbbf24", "#fcd34d"];
+function StarRating({ rating, onRate }: { rating: number; onRate: (n: number) => void }) {
+  const [hover, setHover] = useState(0);
+  return (
+    <div className="flex items-center gap-1">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button
+          key={n}
+          onClick={() => onRate(n)}
+          onMouseEnter={() => setHover(n)}
+          onMouseLeave={() => setHover(0)}
+          className="p-0.5 transition-transform hover:scale-110"
+        >
+          <Star
+            className={`w-6 h-6 transition-colors ${
+              n <= (hover || rating) ? "text-amber-400 fill-amber-400" : "text-gray-300"
+            }`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const CHART_COLORS = ["#1a3a6b", "#2a5298", "#15325c", "#0f2347", "#0a1a3a", "#4a7ad4", "#6b9be0"];
 
 const realisasiAnggaran = [
   { nama: "Perekonomian", target: 8.5, realisasi: 7.2 },
@@ -119,29 +144,106 @@ const pilar = [
     icon: TrendingUp,
     judul: "Ekonomi Berdaya",
     deskripsi: "Penguatan BUMD, fasilitasi investasi, dan pengembangan ekonomi kreatif berbasis kearifan lokal.",
-    color: "bg-amber-500",
+    color: "bg-primary",
+    slug: "ekonomi-berdaya",
   },
   {
     icon: BarChart3,
     judul: "Pembangunan Terukur",
     deskripsi: "Monitoring realisasi pembangunan, transparansi anggaran, dan evaluasi kinerja OPD.",
-    color: "bg-orange-500",
+    color: "bg-primary-light",
+    slug: "pembangunan-terukur",
   },
   {
     icon: Leaf,
     judul: "SDA Berkelanjutan",
     deskripsi: "Ketahanan pangan, pengelolaan lingkungan, dan pengembangan energi terbarukan.",
     color: "bg-emerald-500",
+    slug: "sda-berkelanjutan",
   },
   {
     icon: ShieldCheck,
     judul: "Pengadaan Transparan",
     deskripsi: "LPSE, e-Procurement yang akuntabel, dan pembinaan aparatur pengadaan.",
     color: "bg-blue-500",
+    slug: "pengadaan-transparan",
   },
 ];
 
+const timelineData = [
+  {
+    kuartal: "Q1 2024",
+    judul: "Perencanaan & Musrenbang",
+    status: "selesai" as const,
+    items: ["Musrenbang Kecamatan & Kabupaten", "Penyusunan KUA-PPAS", "Penetapan Prioritas Pembangunan"],
+  },
+  {
+    kuartal: "Q2 2024",
+    judul: "Pelaksanaan Awal",
+    status: "selesai" as const,
+    items: ["Lelang Paket Pekerjaan", "Kick-off Proyek Infrastruktur", "Distribusi Dana Desa"],
+  },
+  {
+    kuartal: "Q3 2024",
+    judul: "Monitoring & Evaluasi",
+    status: "berjalan" as const,
+    items: ["Evaluasi Realisasi Semester I", "Penyesuaian Anggaran (P-APBD)", "Monitoring Lapangan"],
+  },
+  {
+    kuartal: "Q4 2024",
+    judul: "Finalisasi & Pelaporan",
+    status: "rencana" as const,
+    items: ["Penyelesaian Proyek Fisik", "Laporan Pertanggungjawaban", "Perencanaan TA 2025"],
+  },
+];
+
+const leaderboardOPD = [
+  { rank: 1, opd: "Dinas Pariwisata", skor: 92, fisik: 92, keuangan: 85, trend: "up" as const },
+  { rank: 2, opd: "Dinas Koperasi UMKM", skor: 88, fisik: 88, keuangan: 80, trend: "up" as const },
+  { rank: 3, opd: "Dinas PUPR", skor: 87, fisik: 87, keuangan: 78, trend: "up" as const },
+  { rank: 4, opd: "Dinas Perdagangan", skor: 81, fisik: 81, keuangan: 74, trend: "down" as const },
+  { rank: 5, opd: "Dinas Pertanian", skor: 75, fisik: 75, keuangan: 68, trend: "up" as const },
+  { rank: 6, opd: "Dinas LHK", skor: 69, fisik: 69, keuangan: 62, trend: "down" as const },
+];
+
+const targetRPJMD = [
+  { indikator: "Pertumbuhan Ekonomi", target: 6.5, realisasi: 5.8, satuan: "%" },
+  { indikator: "Tingkat Kemiskinan", target: 1.5, realisasi: 1.62, satuan: "%", invert: true },
+  { indikator: "Pengangguran Terbuka", target: 1.4, realisasi: 1.62, satuan: "%", invert: true },
+  { indikator: "IPM (Indeks Pembangunan Manusia)", target: 83, realisasi: 81.2, satuan: "" },
+  { indikator: "Investasi (Triliun)", target: 12, realisasi: 8.9, satuan: "T" },
+  { indikator: "Nilai SAKIP", target: 90, realisasi: 85, satuan: "" },
+];
+
+const scorecardCategories = [
+  { id: "infrastruktur", label: "Infrastruktur & Jalan", icon: "road" },
+  { id: "ekonomi", label: "Pertumbuhan Ekonomi", icon: "chart" },
+  { id: "lingkungan", label: "Lingkungan Hidup", icon: "leaf" },
+  { id: "pelayanan", label: "Pelayanan Publik", icon: "service" },
+  { id: "transparansi", label: "Transparansi Anggaran", icon: "shield" },
+];
+
+const rankIcons = [Trophy, Medal, Award];
+
 export default function GerbangEkbangPage() {
+  const [ratings, setRatings] = useState<Record<string, number>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [aspirasi, setAspirasi] = useState("");
+
+  const handleRate = (id: string, value: number) => {
+    setRatings((prev) => ({ ...prev, [id]: value }));
+  };
+
+  const handleSubmitScorecard = () => {
+    if (Object.keys(ratings).length > 0) {
+      setSubmitted(true);
+    }
+  };
+
+  const avgRating = Object.values(ratings).length > 0
+    ? (Object.values(ratings).reduce((a, b) => a + b, 0) / Object.values(ratings).length).toFixed(1)
+    : "0.0";
+
   return (
     <div className="min-h-screen bg-gray-50">
 
@@ -241,8 +343,8 @@ export default function GerbangEkbangPage() {
                     <XAxis dataKey="nama" tick={{ fontSize: 11, fill: "#6b7280" }} />
                     <YAxis tick={{ fontSize: 11, fill: "#6b7280" }} />
                     <Tooltip contentStyle={{ borderRadius: "12px", border: "1px solid #e5e7eb", fontSize: "12px" }} />
-                    <Bar dataKey="target" name="Target" fill="#fcd34d" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="realisasi" name="Realisasi" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="target" name="Target" fill="#6b9be0" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="realisasi" name="Realisasi" fill="#1a3a6b" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -273,8 +375,8 @@ export default function GerbangEkbangPage() {
                 <AreaChart data={trendEkonomi}>
                   <defs>
                     <linearGradient id="gradPertumbuhan" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#f59e0b" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#1a3a6b" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#1a3a6b" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="gradInvestasi" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.2} />
@@ -285,7 +387,7 @@ export default function GerbangEkbangPage() {
                   <XAxis dataKey="tahun" tick={{ fontSize: 11, fill: "#6b7280" }} />
                   <YAxis tick={{ fontSize: 11, fill: "#6b7280" }} />
                   <Tooltip contentStyle={{ borderRadius: "12px", border: "1px solid #e5e7eb", fontSize: "12px" }} />
-                  <Area type="monotone" dataKey="pertumbuhan" name="Pertumbuhan (%)" stroke="#f59e0b" strokeWidth={2.5} fill="url(#gradPertumbuhan)" dot={{ r: 4, fill: "#f59e0b" }} />
+                  <Area type="monotone" dataKey="pertumbuhan" name="Pertumbuhan (%)" stroke="#1a3a6b" strokeWidth={2.5} fill="url(#gradPertumbuhan)" dot={{ r: 4, fill: "#1a3a6b" }} />
                   <Area type="monotone" dataKey="investasi" name="Investasi (T Rp)" stroke="#3b82f6" strokeWidth={2.5} fill="url(#gradInvestasi)" dot={{ r: 4, fill: "#3b82f6" }} />
                   <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px" }} />
                 </AreaChart>
@@ -310,15 +412,192 @@ export default function GerbangEkbangPage() {
             {pilar.map((p, i) => {
               const Icon = p.icon;
               return (
-                <div key={i} className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow group">
+                <Link key={i} href={`/gerbang-ekbang/pilar/${p.slug}`} className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-all group">
                   <div className={`w-12 h-12 rounded-xl ${p.color} flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform`}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-bold text-gray-900 text-base mb-2">{p.judul}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{p.deskripsi}</p>
+                  <p className="text-gray-500 text-sm leading-relaxed mb-3">{p.deskripsi}</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-ekbang-dark group-hover:text-ekbang transition-colors">
+                    Lihat Detail <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <div className="h-px w-8 bg-ekbang" />
+              <span className="text-ekbang-dark text-xs font-bold uppercase tracking-widest">Timeline Pembangunan</span>
+              <div className="h-px w-8 bg-ekbang" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">Progress Pembangunan 2024</h2>
+            <p className="mt-2 text-gray-500 text-sm max-w-xl mx-auto">
+              Tahapan pembangunan per kuartal tahun anggaran 2024 (data ilustrasi).
+            </p>
+          </div>
+
+          <div className="relative">
+            <div className="absolute left-4 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-gray-200" />
+            <div className="space-y-8">
+              {timelineData.map((item, i) => {
+                const isLeft = i % 2 === 0;
+                const statusColor = item.status === "selesai" ? "bg-emerald-500" : item.status === "berjalan" ? "bg-amber-500" : "bg-gray-300";
+                const statusLabel = item.status === "selesai" ? "Selesai" : item.status === "berjalan" ? "Berjalan" : "Rencana";
+                const StatusIcon = item.status === "selesai" ? CheckCircle2 : item.status === "berjalan" ? Clock : Calendar;
+                return (
+                  <div key={i} className={`relative flex items-start gap-4 md:gap-0 ${isLeft ? "md:flex-row" : "md:flex-row-reverse"}`}>
+                    <div className={`hidden md:block md:w-1/2 ${isLeft ? "md:pr-12 md:text-right" : "md:pl-12 md:text-left"}`}>
+                      <div className={`bg-white rounded-2xl border border-gray-100 p-5 shadow-sm inline-block ${isLeft ? "ml-auto" : "mr-auto"} max-w-md`}>
+                        <div className={`flex items-center gap-2 mb-2 ${isLeft ? "justify-end" : "justify-start"}`}>
+                          <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${
+                            item.status === "selesai" ? "bg-emerald-100 text-emerald-700" : item.status === "berjalan" ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-500"
+                          }`}>
+                            <StatusIcon className="w-3 h-3" />
+                            {statusLabel}
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-gray-900 text-sm mb-1">{item.judul}</h3>
+                        <ul className="space-y-1">
+                          {item.items.map((it, j) => (
+                            <li key={j} className="text-gray-500 text-xs flex items-start gap-1.5">
+                              <span className={`w-1 h-1 rounded-full mt-1.5 shrink-0 ${item.status === "selesai" ? "bg-emerald-400" : item.status === "berjalan" ? "bg-amber-400" : "bg-gray-300"}`} />
+                              {it}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="absolute left-4 md:left-1/2 -translate-x-1/2 z-10">
+                      <div className={`w-8 h-8 rounded-full ${statusColor} flex items-center justify-center ring-4 ring-white shadow-sm`}>
+                        <span className="text-white text-xs font-bold">{item.kuartal.split(" ")[0]}</span>
+                      </div>
+                    </div>
+
+                    <div className="md:hidden pl-12 flex-1">
+                      <div className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-xs font-bold text-gray-400">{item.kuartal}</span>
+                          <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${
+                            item.status === "selesai" ? "bg-emerald-100 text-emerald-700" : item.status === "berjalan" ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-500"
+                          }`}>
+                            <StatusIcon className="w-3 h-3" />
+                            {statusLabel}
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-gray-900 text-sm mb-1">{item.judul}</h3>
+                        <ul className="space-y-1">
+                          {item.items.map((it, j) => (
+                            <li key={j} className="text-gray-500 text-xs flex items-start gap-1.5">
+                              <span className={`w-1 h-1 rounded-full mt-1.5 shrink-0 ${item.status === "selesai" ? "bg-emerald-400" : item.status === "berjalan" ? "bg-amber-400" : "bg-gray-300"}`} />
+                              {it}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="hidden md:block md:w-1/2">
+                      <div className={`${isLeft ? "pl-12" : "pr-12"}`}>
+                        <span className="text-sm font-bold text-gray-400">{item.kuartal}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="leaderboard" className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <div className="h-px w-8 bg-primary" />
+              <span className="text-primary text-xs font-bold uppercase tracking-widest">Leaderboard OPD</span>
+              <div className="h-px w-8 bg-primary" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">Ranking Kinerja OPD</h2>
+            <p className="mt-2 text-gray-500 text-sm max-w-xl mx-auto">
+              Peringkat realisasi pembangunan perangkat daerah berdasarkan skor komposit fisik & keuangan (data ilustrasi).
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            {leaderboardOPD.slice(0, 3).map((item, i) => {
+              const RankIcon = rankIcons[i];
+              const colors = [
+                "from-primary-light to-primary ring-primary-lighter",
+                "from-gray-300 to-gray-500 ring-gray-200",
+                "from-blue-400 to-blue-600 ring-blue-200",
+              ];
+              return (
+                <div key={i} className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm text-center relative overflow-hidden">
+                  <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${colors[i]} ring-4 flex items-center justify-center mx-auto mb-3 shadow-lg`}>
+                    <RankIcon className="w-8 h-8 text-white" />
+                  </div>
+                  <p className="text-xs font-bold text-gray-400 mb-1">#{item.rank}</p>
+                  <h3 className="font-extrabold text-gray-900 text-base mb-2">{item.opd}</h3>
+                  <div className="text-3xl font-extrabold text-ekbang mb-1">{item.skor}</div>
+                  <p className="text-gray-400 text-xs">Skor Komposit</p>
+                  <div className="flex items-center justify-center gap-4 mt-3 pt-3 border-t border-gray-100">
+                    <div className="text-center">
+                      <p className="text-xs text-gray-400">Fisik</p>
+                      <p className="text-sm font-bold text-gray-700">{item.fisik}%</p>
+                    </div>
+                    <div className="w-px h-6 bg-gray-100" />
+                    <div className="text-center">
+                      <p className="text-xs text-gray-400">Keuangan</p>
+                      <p className="text-sm font-bold text-gray-700">{item.keuangan}%</p>
+                    </div>
+                  </div>
                 </div>
               );
             })}
+          </div>
+
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-100 bg-gray-50/60">
+                  <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider w-16">Rank</th>
+                  <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">OPD</th>
+                  <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Fisik</th>
+                  <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Keuangan</th>
+                  <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Skor</th>
+                  <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Trend</th>
+                </tr>
+              </thead>
+              <tbody>
+                {leaderboardOPD.map((item, i) => (
+                  <tr key={i} className="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
+                    <td className="px-6 py-3.5">
+                      <span className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold ${
+                        i === 0 ? "bg-blue-100 text-blue-700" : i === 1 ? "bg-gray-100 text-gray-600" : i === 2 ? "bg-blue-50 text-blue-600" : "bg-gray-50 text-gray-500"
+                      }`}>
+                        {item.rank}
+                      </span>
+                    </td>
+                    <td className="px-6 py-3.5 font-semibold text-gray-900">{item.opd}</td>
+                    <td className="px-6 py-3.5 text-center text-gray-700">{item.fisik}%</td>
+                    <td className="px-6 py-3.5 text-center text-gray-700">{item.keuangan}%</td>
+                    <td className="px-6 py-3.5 text-center font-bold text-ekbang-dark">{item.skor}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <span className={`inline-flex items-center gap-0.5 text-xs font-semibold ${item.trend === "up" ? "text-emerald-600" : "text-red-500"}`}>
+                        {item.trend === "up" ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ArrowDownRight className="w-3.5 h-3.5" />}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -327,9 +606,9 @@ export default function GerbangEkbangPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="flex items-center justify-center gap-2 mb-3">
-              <div className="h-px w-8 bg-orange-500" />
-              <span className="text-orange-600 text-xs font-bold uppercase tracking-widest">Pantau Pembangunan</span>
-              <div className="h-px w-8 bg-orange-500" />
+              <div className="h-px w-8 bg-primary" />
+              <span className="text-primary text-xs font-bold uppercase tracking-widest">Pantau Pembangunan</span>
+              <div className="h-px w-8 bg-primary" />
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">Realisasi Pembangunan OPD</h2>
             <p className="mt-2 text-gray-500 text-sm max-w-xl mx-auto">
@@ -381,7 +660,7 @@ export default function GerbangEkbangPage() {
                     <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: "#6b7280" }} />
                     <YAxis type="category" dataKey="opd" width={130} tick={{ fontSize: 11, fill: "#6b7280" }} />
                     <Tooltip contentStyle={{ borderRadius: "12px", border: "1px solid #e5e7eb", fontSize: "12px" }} />
-                    <Bar dataKey="fisik" name="Fisik (%)" fill="#f59e0b" radius={[0, 4, 4, 0]} barSize={14} />
+                    <Bar dataKey="fisik" name="Fisik (%)" fill="#1a3a6b" radius={[0, 4, 4, 0]} barSize={14} />
                     <Bar dataKey="keuangan" name="Keuangan (%)" fill="#3b82f6" radius={[0, 4, 4, 0]} barSize={14} />
                     <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px" }} />
                   </BarChart>
@@ -392,7 +671,57 @@ export default function GerbangEkbangPage() {
         </div>
       </section>
 
-      <section id="pangan" className="py-16 bg-gray-50">
+      <section id="rpjmd" className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <div className="h-px w-8 bg-blue-500" />
+              <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">Target RPJMD</span>
+              <div className="h-px w-8 bg-blue-500" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">Capaian vs Target RPJMD</h2>
+            <p className="mt-2 text-gray-500 text-sm max-w-xl mx-auto">
+              Progress pencapaian indikator utama pembangunan terhadap target RPJMD 2021–2026 (data ilustrasi).
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {targetRPJMD.map((item, i) => {
+              const pct = Math.min((item.realisasi / item.target) * 100, 100);
+              const isInvert = "invert" in item && item.invert;
+              const isGood = isInvert ? item.realisasi <= item.target : item.realisasi >= item.target;
+              const isClose = isInvert
+                ? item.realisasi <= item.target * 1.15
+                : item.realisasi >= item.target * 0.85;
+              const barColor = isGood ? "bg-emerald-500" : isClose ? "bg-amber-500" : "bg-red-500";
+              const textColor = isGood ? "text-emerald-600" : isClose ? "text-amber-600" : "text-red-500";
+              return (
+                <div key={i} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <p className="font-semibold text-gray-900 text-sm">{item.indikator}</p>
+                    <Target className={`w-4 h-4 ${textColor}`} />
+                  </div>
+                  <div className="flex items-end gap-2 mb-3">
+                    <span className={`text-2xl font-extrabold ${textColor}`}>{item.realisasi}{item.satuan}</span>
+                    <span className="text-gray-400 text-xs mb-1">/ {item.target}{item.satuan} target</span>
+                  </div>
+                  <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden mb-2">
+                    <div className={`h-full rounded-full ${barColor} transition-all duration-700`} style={{ width: `${pct}%` }} />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-gray-400">{pct.toFixed(0)}% tercapai</span>
+                    <span className={`text-xs font-bold ${isGood ? "text-emerald-600" : "text-amber-600"}`}>
+                      {isGood ? "On Track" : "Perlu Akselerasi"}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="pangan" className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="flex items-center justify-center gap-2 mb-3">
@@ -467,6 +796,169 @@ export default function GerbangEkbangPage() {
               })}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="infografis" className="py-16 bg-gray-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <div className="h-px w-8 bg-ekbang" />
+              <span className="text-ekbang-dark text-xs font-bold uppercase tracking-widest">Bagikan</span>
+              <div className="h-px w-8 bg-ekbang" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">Infografis Pembangunan</h2>
+            <p className="mt-2 text-gray-500 text-sm max-w-xl mx-auto">
+              Ringkasan pencapaian pembangunan Kabupaten Badung yang dapat dibagikan ke media sosial.
+            </p>
+          </div>
+
+          <div className="bg-gradient-to-br from-ekbang-bg via-ekbang-darker to-ekbang-dark rounded-3xl p-8 md:p-10 text-white shadow-xl">
+            <div className="flex items-center gap-3 mb-6">
+              <Image src="/logo-ekbang-icon.png" alt="Logo" width={40} height={40} className="w-10 h-10 object-contain" />
+              <div>
+                <p className="font-extrabold text-lg leading-tight">GERBANG EKBANG</p>
+                <p className="text-ekbang-light text-xs">Kabupaten Badung — 2024</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div className="bg-white/10 rounded-xl p-4 text-center backdrop-blur-sm">
+                <p className="text-2xl md:text-3xl font-extrabold text-ekbang-light">Rp 42.8T</p>
+                <p className="text-white/60 text-xs mt-1">PDRB</p>
+              </div>
+              <div className="bg-white/10 rounded-xl p-4 text-center backdrop-blur-sm">
+                <p className="text-2xl md:text-3xl font-extrabold text-ekbang-light">5.8%</p>
+                <p className="text-white/60 text-xs mt-1">Pertumbuhan</p>
+              </div>
+              <div className="bg-white/10 rounded-xl p-4 text-center backdrop-blur-sm">
+                <p className="text-2xl md:text-3xl font-extrabold text-ekbang-light">Rp 8.9T</p>
+                <p className="text-white/60 text-xs mt-1">Investasi</p>
+              </div>
+              <div className="bg-white/10 rounded-xl p-4 text-center backdrop-blur-sm">
+                <p className="text-2xl md:text-3xl font-extrabold text-ekbang-light">1.62%</p>
+                <p className="text-white/60 text-xs mt-1">Pengangguran</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+              {pilar.map((p, i) => {
+                const Icon = p.icon;
+                return (
+                  <div key={i} className="bg-white/5 rounded-lg p-3 text-center border border-white/10">
+                    <Icon className="w-5 h-5 text-ekbang-light mx-auto mb-1" />
+                    <p className="text-xs font-semibold text-white/80">{p.judul}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="text-white/30 text-xs text-center">setda.badungkab.go.id/gerbang-ekbang</p>
+          </div>
+
+          <div className="flex items-center justify-center gap-3 mt-6">
+            <button
+              onClick={() => {
+                if (navigator.share) {
+                  navigator.share({
+                    title: "GERBANG EKBANG — Kabupaten Badung",
+                    text: "Lihat pencapaian pembangunan ekonomi Kabupaten Badung: PDRB Rp 42.8T, Pertumbuhan 5.8%, Investasi Rp 8.9T",
+                    url: window.location.href,
+                  });
+                } else {
+                  navigator.clipboard.writeText(window.location.href);
+                }
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ekbang hover:bg-ekbang-light text-ekbang-bg font-bold text-sm transition-colors"
+            >
+              <Share2 className="w-4 h-4" />
+              Bagikan
+            </button>
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-gray-700 font-semibold text-sm transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Cetak / PDF
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scorecard" className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <div className="h-px w-8 bg-emerald-500" />
+              <span className="text-emerald-600 text-xs font-bold uppercase tracking-widest">Citizen Scorecard</span>
+              <div className="h-px w-8 bg-emerald-500" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">Nilai Kinerja Pembangunan</h2>
+            <p className="mt-2 text-gray-500 text-sm max-w-xl mx-auto">
+              Berikan penilaian Anda terhadap kinerja pembangunan Kabupaten Badung. Suara Anda penting untuk perbaikan.
+            </p>
+          </div>
+
+          {submitted ? (
+            <div className="bg-emerald-50 rounded-2xl border border-emerald-200 p-8 text-center">
+              <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
+              <h3 className="font-extrabold text-gray-900 text-lg mb-2">Terima Kasih!</h3>
+              <p className="text-gray-600 text-sm mb-3">
+                Penilaian Anda telah tercatat. Rata-rata skor Anda: <span className="font-bold text-emerald-600">{avgRating}/5.0</span>
+              </p>
+              <p className="text-gray-400 text-xs">
+                Masukan Anda membantu kami meningkatkan kualitas pembangunan Kabupaten Badung.
+              </p>
+              <button
+                onClick={() => { setSubmitted(false); setRatings({}); setAspirasi(""); }}
+                className="mt-4 text-sm text-emerald-600 font-semibold hover:text-emerald-700 transition-colors"
+              >
+                Isi Ulang Penilaian
+              </button>
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
+              <div className="space-y-5">
+                {scorecardCategories.map((cat) => (
+                  <div key={cat.id} className="flex items-center justify-between gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
+                    <p className="font-semibold text-gray-900 text-sm">{cat.label}</p>
+                    <StarRating
+                      rating={ratings[cat.id] || 0}
+                      onRate={(v) => handleRate(cat.id, v)}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <MessageSquare className="w-4 h-4 inline mr-1" />
+                  Aspirasi & Saran (opsional)
+                </label>
+                <textarea
+                  value={aspirasi}
+                  onChange={(e) => setAspirasi(e.target.value)}
+                  rows={3}
+                  className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-ekbang/30 focus:border-ekbang resize-none"
+                  placeholder="Tuliskan aspirasi atau saran Anda untuk pembangunan Badung..."
+                />
+              </div>
+
+              <div className="flex items-center justify-between mt-6">
+                <p className="text-gray-400 text-xs">
+                  {Object.keys(ratings).length}/{scorecardCategories.length} kategori dinilai
+                </p>
+                <button
+                  onClick={handleSubmitScorecard}
+                  disabled={Object.keys(ratings).length === 0}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-200 disabled:text-gray-400 text-white font-bold text-sm transition-colors"
+                >
+                  <Send className="w-4 h-4" />
+                  Kirim Penilaian
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
